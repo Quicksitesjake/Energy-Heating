@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Control Heating & AC | Blountville, TN</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #0d0d0d;
+      --dark:   #111111;
+      --red:    #cc1111;
+      --red-dk: #a00e0e;
+      --blue:   #1a52a0;
+      --blue-lt:#2468cc;
+      --light:  #f2f4f7;
+      --mid:    #2c3444;
+      --white:  #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--mid);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+.brand { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px; line-height: 1.2; }
+    .brand .brand-energy  { color: var(--red); }
+    .brand .brand-control { color: var(--white); }
+    .brand .brand-sub     { font-size: 0.72rem; font-weight: 500; color: rgba(255,255,255,0.55); display: block; letter-spacing: 0.5px; }
+
+    header a.cta-phone {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.45rem 1.15rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    header a.cta-phone:hover { background: var(--red-dk); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(150deg, var(--black) 0%, #1a1a2a 60%, var(--blue) 140%);
+      color: var(--white);
+      text-align: center;
+      padding: 5.5rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle diagonal stripe texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.015) 30px,
+        rgba(255,255,255,0.015) 31px
+      );
+    }
+
+    /* red accent bar on left */
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--red);
+    }
+
+.hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      margin-bottom: 0.6rem;
+      position: relative;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .hl-red  { color: var(--red); }
+    .hero h1 .hl-blue { color: #6faee8; }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.82;
+      max-width: 500px;
+      margin: 0 auto 0.4rem;
+      position: relative;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 0.28rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+
+    .hero .btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      margin-top: 1.8rem;
+    }
+
+    .hero .btns a {
+      padding: 0.78rem 1.9rem;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .hero .btns a:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(0,0,0,0.4); }
+
+    .btn-primary { background: var(--red);  color: var(--white); }
+    .btn-outline  { border: 2px solid rgba(255,255,255,0.65); color: var(--white); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--red);
+      color: var(--white);
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 0.75rem 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .trust-bar span { display: flex; align-items: center; gap: 0.4rem; }
+    .trust-bar span::before { content: '✓'; }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 1.5rem; }
+    .section-inner { max-width: 1020px; margin: 0 auto; }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--black);
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .underline {
+      width: 48px;
+      height: 4px;
+      background: var(--red);
+      border-radius: 2px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--light); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 1.7rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-top: 3px solid var(--red);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 26px rgba(0,0,0,0.13); }
+
+    .service-card .icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+
+    .service-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 0.4rem;
+    }
+
+    .service-card p { font-size: 0.83rem; color: #666; }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .why-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 1.3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .why-card .num {
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .why-card h3 { font-size: 0.98rem; font-weight: 800; color: var(--black); margin-bottom: 0.2rem; }
+    .why-card p  { font-size: 0.85rem; color: #555; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--light); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-block h3 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 0.45rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item .ci-icon { font-size: 1.05rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-item a { color: var(--mid); text-decoration: none; }
+    .contact-item a:hover { color: var(--red); }
+
+    .social-links { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.93rem;
+      color: var(--mid);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .social-link:hover { color: var(--red); }
+    .social-link .si  { font-size: 1.05rem; }
+
+    .cta-box {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-left: 4px solid var(--red);
+    }
+
+    .cta-box h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .cta-box p  { font-size: 0.93rem; opacity: 0.78; margin-bottom: 1.3rem; }
+
+    .cta-box a {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      padding: 0.78rem 2.1rem;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .cta-box a:hover { background: var(--red-dk); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 1.4rem 1rem;
+      font-size: 0.8rem;
+      border-top: 3px solid var(--red);
+    }
+
+    footer strong { color: rgba(255,255,255,0.8); }
+  </style>
+</head>
+<body>
+
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-left">
+<div class="brand">
+      <span class="brand-energy">ENERGY </span><span class="brand-control">CONTROL</span>
+      <span class="brand-sub">Heating &amp; AC · Blountville, TN</span>
+    </div>
+  </div>
+  <a class="cta-phone" href="tel:4235304627">(423) 530-4627</a>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+<div class="tagline">Blountville, TN &mdash; Serving the Tri-Cities Area</div>
+  <h1>Comfort You Can <span class="hl-red">Count On</span></h1>
+  <p>Expert HVAC installation, repair &amp; service for residential and commercial properties.</p>
+  <div class="btns">
+    <a class="btn-primary" href="tel:4235304627">📞 Call (423) 530-4627</a>
+    <a class="btn-outline"  href="mailto:engerycontrol84@gmail.com">Request a Free Estimate</a>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust-bar">
+  <span>Free Estimates</span>
+  <span>Residential &amp; Commercial</span>
+  <span>Licensed &amp; Experienced</span>
+  <span>Fast, Reliable Service</span>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="services">
+  <div class="section-inner">
+    <h2>Our Services</h2>
+    <div class="underline"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon">❄️</div>
+        <h3>AC Service &amp; Installation</h3>
+        <p>Full air conditioning repair, maintenance, and new system installs.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🔥</div>
+        <h3>Heating Service &amp; Installation</h3>
+        <p>Furnaces, heat strips, and all heating systems serviced and installed.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">♨️</div>
+        <h3>Heat Pump Services</h3>
+        <p>Expert heat pump repair, replacement, and efficiency tune-ups.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🔧</div>
+        <h3>Gas Servicing &amp; Install</h3>
+        <p>Gas line servicing and appliance installation done safely and to code.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🏠</div>
+        <h3>Residential</h3>
+        <p>Home comfort solutions tailored to your family's needs year-round.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">🏢</div>
+        <h3>Commercial</h3>
+        <p>Reliable HVAC solutions for businesses, offices, and commercial spaces.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <h3>Low Voltage Services</h3>
+        <p>Thermostat wiring, controls, and low voltage system work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE US ── -->
+<section>
+  <div class="section-inner">
+    <h2>Why Choose Energy Control?</h2>
+    <div class="underline"></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="num">1</div>
+        <div>
+          <h3>Free Estimates</h3>
+          <p>No cost, no pressure consultations on all new installs and major repairs.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="num">2</div>
+        <div>
+          <h3>Honest &amp; Transparent</h3>
+          <p>Straightforward pricing with no hidden fees — just quality work.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="num">3</div>
+        <div>
+          <h3>Residential &amp; Commercial</h3>
+          <p>Equipped to handle jobs of all sizes, from single homes to commercial buildings.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="num">4</div>
+        <div>
+          <h3>Local &amp; Trusted</h3>
+          <p>Proudly serving Blountville and the greater Tri-Cities area.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact">
+  <div class="section-inner">
+    <h2>Get In Touch</h2>
+    <div class="underline"></div>
+    <div class="contact-grid">
+
+      <div class="contact-block">
+        <h3>Contact Info</h3>
+        <div class="contact-item">
+          <span class="ci-icon">📞</span>
+          <a href="tel:4235304627">(423) 530-4627</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">✉️</span>
+          <a href="mailto:engerycontrol84@gmail.com">engerycontrol84@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">📍</span>
+          <span>419 Beechnut City Rd<br>Blountville, TN</span>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a class="social-link" href="https://www.facebook.com" target="_blank" rel="noopener">
+            <span class="si">📘</span> Facebook — Energy Control Heating &amp; ac
+          </a>
+          <a class="social-link" href="https://www.instagram.com/chasehayes29" target="_blank" rel="noopener">
+            <span class="si">📸</span> Instagram — @chasehayes29
+          </a>
+          <a class="social-link" href="https://www.tiktok.com/@chasehayes385" target="_blank" rel="noopener">
+            <span class="si">🎵</span> TikTok — @chasehayes385
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>Ready to Get Started?</h3>
+        <p>Call us today for a free estimate on any HVAC installation or service.</p>
+        <a href="tel:4235304627">Call (423) 530-4627</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>&copy; 2026 <strong>Energy Control Heating &amp; AC</strong> &mdash; Chase Hayes &mdash; Blountville, TN &mdash; (423) 530-4627</p>
+</footer>
+
+</body>
+</html>
